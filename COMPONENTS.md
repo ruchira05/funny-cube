@@ -1,6 +1,6 @@
 # ESP32-S3 display module – Parts list and datasheets
 
-A standalone PCB: an **ESP32-S3-WROOM-1** module driving a **2.4" 240 × 320 colour TFT (ST7789V)**, with a **LIS3DH accelerometer**, an **I2S MEMS microphone**, and power from **USB-C and a LiPo battery** (charging while in use). The board is **hand-soldered**, so through-hole and larger SMD parts are chosen wherever there is a choice.
+A standalone PCB: an **ESP32-S3-WROOM-1** module driving a **2.4" 240 × 320 colour TFT (ST7789V)**, with a **LIS3DH accelerometer** and power from **USB-C and a LiPo battery** (charging while in use). The board is **hand-soldered**, so through-hole and larger SMD parts are chosen wherever there is a choice.
 
 The circuit diagram is [`display-module-schematic.drawio`](display-module-schematic.drawio) (6 sheets; open it in draw.io / diagrams.net). The specs come from the datasheets linked at the end, or from the seller's spec sheet where no maker's datasheet exists.
 
@@ -12,7 +12,6 @@ The circuit diagram is [`display-module-schematic.drawio`](display-module-schema
 |---|---|
 | Display | 2.4" ST7789V, **10-pin welded type** (1.0 mm pitch FPC tail soldered onto PCB pads) |
 | Accelerometer | **LIS3DH** (ST), I2C |
-| Microphone | **ICS-43434** (TDK), I2S. Fallback: pads for an INMP441 breakout board |
 | Power | USB-C and a 1-cell LiPo. Runs from USB when plugged in, from the battery otherwise, and charges at the same time |
 | Assembly | Hand-soldered. Passives in 0805, through-hole connectors and switches |
 | Not decided | microSD socket (optional footprint, can be left empty) |
@@ -28,7 +27,6 @@ The circuit diagram is [`display-module-schematic.drawio`](display-module-schema
 | U1 | ESP32-S3 module | ESP32-S3-WROOM-1 (N8R2, N8R8 or N16R8) | SMD module, 18 × 25.5 mm | 1 | Microcontroller, WiFi, BLE |
 | DS1 | 2.4" TFT | ST7789V, 240 × 320, 10-pin welded | FPC tail, 1.0 mm pitch | 1 | Display |
 | U5 | Accelerometer | LIS3DHTR | LGA-16, 3 × 3 mm | 1 | Tilt, motion, wake on movement |
-| U6 | Microphone | ICS-43434 | LGA, 3.5 × 2.65 mm, bottom port | 1 | Voice recording |
 
 ### Display backlight
 
@@ -104,21 +102,11 @@ The circuit diagram is [`display-module-schematic.drawio`](display-module-schema
 
 LIS3DH straps: CS → 3.3 V (I2C mode), SDO/SA0 → GND (I2C address `0x18`).
 
-### Microphone support
-
-| Ref | Part | Value | Package | Qty | Purpose |
-|---|---|---|---|---|---|
-| C14 | Capacitor | 100 nF | 0805 | 1 | Decoupling |
-| R21 | Resistor | 100 kΩ | 0805 | 1 | Pull-down on SD: discharges the line while the mic tristates it (datasheet) |
-| J3 | Header pads (fallback) | 1 × 6, 2.54 mm | Through-hole | 0–1 | For an INMP441 breakout board instead of U6 |
-
-ICS-43434 strap: SELECT (L/R) → GND (left channel). Drill the sound hole under the mic as the datasheet's land pattern shows.
-
 ### microSD (optional, not decided)
 
 | Ref | Part | Value | Package | Qty | Purpose |
 |---|---|---|---|---|---|
-| J4 | microSD socket | Push-push type | SMD | 0–1 | Long recordings, offline storage |
+| J4 | microSD socket | Push-push type | SMD | 0–1 | Offline storage |
 | R16–R20 | Resistor | 10 kΩ | 0805 | 0–5 | Pull-ups on CMD and D0–D3 |
 | C15 | Capacitor | 10 µF | 0805 | 0–1 | Card supply (writes draw up to about 100 mA) |
 
@@ -130,7 +118,6 @@ ICS-43434 strap: SELECT (L/R) → GND (left channel). Drill the sound hole under
 |---|---|---|
 | 0 | BOOT button | Strapping pin |
 | 1 | Battery voltage (÷ 2) | ADC1 channel 0 |
-| 4 / 5 / 6 | Mic SCK / WS / SD | I2S |
 | 7 | LIS3DH INT1 | Motion wake from deep sleep (RTC pin) |
 | 8 / 9 | I2C SDA / SCL | LIS3DH |
 | 10 | Display CS | FSPICS0 (IO MUX) |
@@ -146,7 +133,7 @@ ICS-43434 strap: SELECT (L/R) → GND (left channel). Drill the sound hole under
 | 39 / 40 / 41 | microSD CLK / CMD / D0 (optional) | SDMMC, 1-bit |
 | 43 / 44 | UART0 TX / RX | Test pads |
 
-Free: GPIO 2, 18, 42, 47, 48. Avoid GPIO 3, 45, 46 (strapping) and 35–37 (PSRAM on N8R8 and N16R8). Display SDO is not connected: the firmware never reads the display.
+Free: GPIO 2, 4, 5, 6, 18, 42, 47, 48. Avoid GPIO 3, 45, 46 (strapping) and 35–37 (PSRAM on N8R8 and N16R8). Display SDO is not connected: the firmware never reads the display.
 
 ---
 
@@ -159,7 +146,7 @@ USB-C VBUS ── F1 ──┬──────────── MCP73831 ─�
                    │              ├── VSYS ◄──────────┘ Q2 DMG2305UX (source → VSYS)
                    └── Q2 gate ◄──┼── (R8 100 kΩ to GND)
                                   │
-                                  └── U4 AP2112K-3.3 ── 3V3 ──► ESP32, display, LIS3DH, mic
+                                  └── U4 AP2112K-3.3 ── 3V3 ──► ESP32, display, LIS3DH
                                           EN ◄── SW3 from VSYS (R9 100 kΩ to GND)
 ```
 
@@ -253,17 +240,6 @@ A full frame is 240 × 320 × 2 bytes = 150 KB, which fits in PSRAM on all three
 | Interrupts | INT1 and INT2: motion, free-fall, click, 6D orientation |
 | Package | LGA-16, 3 × 3 × 1 mm |
 
-### ICS-43434 microphone
-
-**Datasheet:** [ICS-43434][ics43434]
-
-| Item | Value |
-|---|---|
-| Output | 24-bit I2S |
-| Supply | 1.65–3.63 V |
-| Performance | SNR 65 dBA, sensitivity −26 dBFS |
-| Package | LGA, 3.5 × 2.65 × 0.98 mm, bottom sound port (hole through the PCB) |
-
 ### MCP73831 charger
 
 **Datasheet:** [MCP73831][mcp73831]
@@ -303,9 +279,8 @@ Linear 1-cell Li-ion/LiPo charger in SOT-23-5. Charge voltage 4.20 V (the -2 var
 | ESP32-S3 module | Medium | Castellated edge pins with an iron. The ground pad underneath needs hot air, or a via hole through the PCB to solder it from the back |
 | Display FPC tail | Medium | Tin the pads, flux, press each contact with the iron |
 | **LIS3DH (LGA-16)** | **Hard** | Pads are under the chip: needs hot air or a hot plate with solder paste. An iron alone does not work |
-| **ICS-43434 (LGA)** | **Hard** | Same as LIS3DH. Never put flux or solder near the sound hole, and don't wash the mic |
 
-If hot air isn't available, the fallback header J3 takes an INMP441 breakout board for the mic. For the accelerometer, a LIS3DH breakout board on pin headers works too.
+If hot air isn't available, a LIS3DH breakout board on pin headers works for the accelerometer.
 
 ---
 
@@ -317,7 +292,6 @@ If hot air isn't available, the fallback header J3 takes an INMP441 breakout boa
 | Display backlight | 80 mA (full) | 80 mA | Seller spec |
 | Display logic | A few mA (estimate) | — | — |
 | LIS3DH | 0.011 mA | — | Datasheet |
-| ICS-43434 | Under 1 mA | — | Datasheet |
 | microSD (if fitted) | — | About 100 mA while writing | Typical for SD cards |
 
 About 0.2 A typical and 0.45–0.55 A peak on the 3.3 V rail, within the AP2112K's 600 mA. A 1000 mAh battery gives roughly 5 hours with the screen and WiFi on, and much longer with deep sleep between uses.
@@ -333,7 +307,6 @@ About 0.2 A typical and 0.45–0.55 A peak on the 3.3 V rail, within the AP2112K
 [devkitc]: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html
 [st7789v]: https://www.newhavendisplay.com/appnotes/datasheets/LCDs/ST7789V.pdf
 [lis3dh]: https://www.st.com/resource/en/datasheet/lis3dh.pdf
-[ics43434]: https://cdn.sparkfun.com/assets/a/9/c/9/1/DS-000069-ICS-43434-v1.2.pdf
 [mcp73831]: https://ww1.microchip.com/downloads/en/DeviceDoc/MCP73831-Family-Data-Sheet-DS20001984H.pdf
 [ap2112]: https://www.diodes.com/assets/Datasheets/AP2112.pdf
 [dmg2305]: https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf

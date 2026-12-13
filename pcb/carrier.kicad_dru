@@ -1,0 +1,6 @@
+(version 1)
+(rule "toner clearance" (constraint clearance (min 0.5mm)))
+(rule "toner track width" (constraint track_width (min 0.4mm)))
+(rule "FPC pads 0.4" (condition "A.memberOfFootprint('DS1') || B.memberOfFootprint('DS1')")
+  (constraint clearance (min 0.4mm)))
+(rule "board edge" (constraint edge_clearance (min 0.5mm)))

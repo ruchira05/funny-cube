@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="v5views" name="2D views">
-        <mxGraphModel dx="2394" dy="1661" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="858" dy="538" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="v5views-0"/>
                 <mxCell id="v5views-L" parent="v5views-0"/>
@@ -842,7 +842,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="v5iso" name="3D view">
-        <mxGraphModel dx="951" dy="660" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1030" dy="646" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="v5iso-0"/>
                 <mxCell id="v5iso-L" parent="v5iso-0"/>
@@ -1834,7 +1834,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="v5orient" name="Orientations">
-        <mxGraphModel dx="939" dy="652" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1030" dy="646" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="v5orient-0"/>
                 <mxCell id="v5orient-L" parent="v5orient-0"/>
@@ -2208,7 +2208,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="v5notes" name="Build notes">
-        <mxGraphModel dx="1216" dy="844" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1355" dy="850" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="v5notes-0"/>
                 <mxCell id="v5notes-L" parent="v5notes-0"/>
@@ -2228,7 +2228,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="v5wire" name="Brass wiring">
-        <mxGraphModel dx="345" dy="240" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="2452" dy="1538" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="v5wire-0"/>
                 <mxCell id="v5wire-L" parent="v5wire-0"/>
